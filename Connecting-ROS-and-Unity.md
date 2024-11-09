@@ -1,6 +1,3 @@
-https://www.youtube.com/watch?v=pdMxLxolQuo
-
-Steps:
 ### 1. Open the `auv-sim-unity` project in unity
 
 
@@ -28,18 +25,59 @@ Make sure that the `Ros Connection` GameObject exists in the scene you want to r
 
 First, make sure you have pulled the [mcgillrobotics/auv_2025](https://hub.docker.com/r/mcgillrobotics/auv_2025/tags) image from the [mcgillrobotics](https://hub.docker.com/u/mcgillrobotics) docker hub (specifically the `sim` tag), either via Docker Desktop or the CLI (`docker pull mcgillrobotics/auv_2025:sim`).
 
-Then, launch the docker container with `docker compose up` from the `AUV-2025/docker/sim/` directory, and enter the container (e.g. via your code editor) - more docker info can be found in the [AUV-2025 repo's wiki](https://github.com/mcgill-robotics/AUV-2025/wiki).
+Then, from the `AUV-2025/docker/sim/` directory, launch the docker container with `docker compose up`. This will take a few minutes the first time around because of dependency downloads.
+
+![image](https://github.com/user-attachments/assets/9bbd5184-0f0a-402c-8ea2-7fbdad228f00)
+
+Subsequent executions of `docker compose up` will be a lot faster, e.g.
+
+![image](https://github.com/user-attachments/assets/075607da-0f01-4a3d-a2cc-e519df28a74e)
+
+Finally, attach a terminal to the container so that you can run commands in it.
+
+You can do this using VS Code by opening the **Docker** panel on the primary sidebar, then right clicking on the running AUV sim container, and clicking 'Attach Visual Studio Code'.
+
+![image](https://github.com/user-attachments/assets/7f0bf804-28f6-4d4b-9e77-b67bb2f49c48)
+
+This will open up an entirely new VS code window, from which you can open a terminal (`Ctrl + J` is the default shortcut to do that) which will be in the container. Once the terminal is opened, you may need to `cd ..` to leave some mysterious directory and get back to the home directory.
+
+![image](https://github.com/user-attachments/assets/3afa463b-2391-406f-9e4a-01dfc770bd93)
+
+From there is where you can execute commands in the container.
+
+More docker info can be found in the [AUV-2025 repo's wiki](https://github.com/mcgill-robotics/AUV-2025/wiki).
 
 
 ### 5. Launch the ROS endpoint in the container
 
-From the container, run the command `roslaunch sim endpoint.launch tcp_ip:=127.0.0.1` to launch the TCP endpoint for Unity to connect to.
+From the container's terminal, run `roslaunch sim endpoint.launch tcp_ip:=127.0.0.1` to launch the TCP endpoint for Unity to connect to.
 
-**NOTE**: If the roslaunch command fails, you may need you may need to first run `catkin build` and then `source devel/setup.bash` from the `AUV-2025/catkin-ws/` repo in the container.
+![image](https://github.com/user-attachments/assets/02d928cf-842b-4509-8a78-75d26b45b90f)
+
+**NOTE**: If the `roslaunch` command does not work, you may need you first `cd AUV-2025/catkin-ws/` and run `catkin build`, followed by `source devel/setup.bash`.
 
 ![image](https://github.com/user-attachments/assets/d78e97bd-16af-4c3c-8973-94e432d9687e)
 
 
 ### 6. Play the Unity sim
 
-Go back to unity, and press play. Verify that subscribers were registered in the container's command line (this means Unity is connected to the ROS endpoint), and your simulation is set up!
+Go back to Unity, and press play. In the container's command line, check that subscribers/publishers were registered (this means the Unity sim robot is connected to the ROS endpoint), and your simulation is set up and working!
+
+Subscriber/publisher registrations look like this:
+
+![image](https://github.com/user-attachments/assets/0e6d6ba4-2eb1-4b06-b837-9f7973ecf45d)
+
+**NOTE**: If your are not getting any subscribers/publishers, and in Unity you are getting the following message(s) in the console:
+
+![image](https://github.com/user-attachments/assets/32328c45-f0f2-468c-a71c-08b49ed17d2a)
+
+then try to establish the ROS connection on a different port, e.g. `10001`.
+
+To do this, follow the previous steps, changing the `ROSConnection` component's `Ros Port` field to `10001`, and for step 5, specify the port explicitly in the `roslaunch` command, i.e. run `roslaunch sim endpoint.launch tcp_ip:=127.0.0.1 tcp_port:=10001` - this will override the default value for the `tcp_port` arg in `AUV-2025/catkin_ws/src/sim/launch/endpoint.launch` (`<arg name="tcp_port" default="10000"/>`).
+
+![image](https://github.com/user-attachments/assets/7d9bfc3c-04ff-4bd9-a280-cb0d8a13fd9c)
+
+If this happens to you - and changing the port fixes the problem - bring it up, so that if we realise it is a recurring issue, we will change the default port to something else, making everyone's lives just a little easier.
+
+
+If this guide wasn't enough, and/or you want a video guide, see [this video](https://www.youtube.com/watch?v=pdMxLxolQuo).
