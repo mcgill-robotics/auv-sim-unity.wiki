@@ -33,6 +33,12 @@ Subsequent executions of `docker compose up` will be a lot faster, e.g.
 
 ![image](https://github.com/user-attachments/assets/075607da-0f01-4a3d-a2cc-e519df28a74e)
 
+**NOTE**: If the `docker compose up` command is failing with an `error during connect` message, it may be because your Docker Engine's daemon is not running (put simply, Docker is not actively running on your machine).
+- If you installed Docker via Docker Desktop then the fix is as simple as checking that the Docker Desktop app is running, and that you see the **Engine running** status in the app.
+![image](https://github.com/user-attachments/assets/2cab3af8-5b9d-40a4-9269-c5dd74328b64)
+
+- If you didn't install Docker via Docker Desktop, see the Docker Docs page for [starting the daemon](https://docs.docker.com/engine/daemon/start/).
+
 Finally, attach a terminal to the container so that you can run commands in it.
 
 You can do this using VS Code by opening the **Docker** panel on the primary sidebar, then right clicking on the running AUV sim container, and clicking 'Attach Visual Studio Code'.
