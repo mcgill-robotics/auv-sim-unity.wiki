@@ -1,7 +1,7 @@
-### 1. Open the `auv-sim-unity` project in Unity
+# 1. Open the `auv-sim-unity` project in Unity
 
 
-### 2. Check that the ROS TCP Connector package is installed
+# 2. Check that the ROS TCP Connector package is installed
 
 Go to/open the package manager window (Window > Package Manager), and check that the **ROS TCP Connector (v0.7.0)** package is installed in the project.
 
@@ -14,14 +14,14 @@ If it is not installed, click the `+` to add a package and choose 'Add package f
 ![image](https://github.com/user-attachments/assets/665e2d9b-dcf6-4bc4-b7e1-00a179c8eb90)
 
 
-### 3. Check that the `Ros Connection` GameObject exists and is set-up correctly 
+# 3. Check that the `Ros Connection` GameObject exists and is set-up correctly 
 
 Make sure that the `Ros Connection` GameObject exists in the scene you want to run (e.g. SquarePool, Quali), and that on the GameObject, the `ROSConnection` component has the field `Ros IP Address` set to `127.0.0.1` and the field `Ros Port` set to `10000`.
 
 ![image](https://github.com/user-attachments/assets/7cd3c933-dda2-4a55-8bb9-eae899c28769)
 
 
-### 4. Run the Docker container
+# 4. Run the Docker container
 
 First, make sure you have pulled the [mcgillrobotics/auv_2025:sim](https://hub.docker.com/r/mcgillrobotics/auv_2025/tags) image from the [mcgillrobotics](https://hub.docker.com/u/mcgillrobotics) Docker Hub. You can do this either through Docker Desktop, or in the CLI via `docker pull mcgillrobotics/auv_2025:sim`.
 
@@ -41,7 +41,7 @@ Subsequent executions of `docker compose up` will be a lot faster, e.g.
 - If you didn't install Docker via Docker Desktop, see the Docker Docs page for [starting the daemon](https://docs.docker.com/engine/daemon/start/).
 
 
-### 5. Connect/attach to the container
+# 5. Connect/attach to the container
 
 Now that the container is running, we need to attach a terminal to the container so that you can run commands in its shell.
 
@@ -49,7 +49,7 @@ You can do this using VS Code by opening the **Docker** panel on the primary sid
 
 ![image](https://github.com/user-attachments/assets/7f0bf804-28f6-4d4b-9e77-b67bb2f49c48)
 
-This will open up an entirely new VS code window, from which you can open a terminal (`Ctrl + J` is the default shortcut to do that) which will be in the container. Once the terminal is opened, you may need to `cd ..` to leave some mysterious directory and get back to the home directory.
+This will open up an entirely new VS code window, from which you can open a terminal (`Ctrl + J` is the default shortcut to do that) which will be in the container. Once the terminal is opened, you need to `cd ..` to go back from the home directory (`~`) to the root directory (`/`) where all the files have been installed.
 
 ![image](https://github.com/user-attachments/assets/3afa463b-2391-406f-9e4a-01dfc770bd93)
 
@@ -58,7 +58,7 @@ From there is where you can execute commands in the container.
 More Docker info can be found in the [AUV-2025 repo's wiki](https://github.com/mcgill-robotics/AUV-2025/wiki).
 
 
-### 6. Launch the ROS endpoint in the container
+# 6. Launch the ROS endpoint in the container
 
 From the container's terminal, run `roslaunch sim endpoint.launch tcp_ip:=127.0.0.1` to launch the TCP endpoint for Unity to connect to.
 
@@ -69,7 +69,7 @@ From the container's terminal, run `roslaunch sim endpoint.launch tcp_ip:=127.0.
 ![image](https://github.com/user-attachments/assets/d78e97bd-16af-4c3c-8973-94e432d9687e)
 
 
-### 7. Play the Unity sim
+# 7. Play the Unity sim
 
 Go back to Unity, and press play. In the container's terminal, check that subscribers/publishers were registered (this means the Unity sim robot is connected to the ROS endpoint), and your simulation is set up and working!
 
