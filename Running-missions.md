@@ -3,7 +3,7 @@
 
 ```
 docker exec -it sim-douglas-1 bash
-cd AUV-2024/catkin_ws
+cd AUV-2025/catkin_ws
 catkin build
 source devel/setup.bash
 ```
